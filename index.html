@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine? ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+h1 {
+    font-size: 28px;
+    color: white;
+    padding: 0 20px;
+}
+
+img {
+    width: 220px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4d6d;
+    z-index: 2;
+}
+
+#noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+    <!-- Beggy eyes puppy -->
+    <img id="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+    <br>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button id="noBtn">NO 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let yesSize = 1;
+let noScale = 1;
+
+function moveNoButton() {
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 60;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // YES grows
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    // NO shrinks slightly
+    noScale -= 0.05;
+    if (noScale > 0.4) {
+        noBtn.style.transform = `scale(${noScale})`;
+    }
+}
+
+// Desktop hover
+noBtn.addEventListener("mouseover", moveNoButton);
+
+// Mobile touch
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
+});
+
+function sayYes() {
+    document.getElementById("question").innerText = "I knew you would say YES 😌❤️";
+
+    // Celebration GIF
+    document.getElementById("gif").src =
+        "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+
+    noBtn.style.display = "none";
+
+    startConfetti();
+}
+
+function startConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const conf = document.createElement("div");
+        conf.style.position = "absolute";
+        conf.style.width = "8px";
+        conf.style.height = "8px";
+        conf.style.background = "white";
+        conf.style.top = Math.random() * window.innerHeight + "px";
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.opacity = Math.random();
+        conf.style.borderRadius = "50%";
+        document.body.appendChild(conf);
+    }
+}
+</script>
+
+</body>
+</html>
